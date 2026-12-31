@@ -1,0 +1,129 @@
+.wl-archive-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chalk-50);
+  color: var(--ink-950);
+}
+
+.wl-nav-anchor.is-current {
+  color: var(--volt);
+  border-bottom-color: var(--volt);
+}
+
+.wl-archive-main {
+  flex: 1;
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 4rem 2.5rem 5.5rem;
+}
+
+.wl-archive-main:focus {
+  outline: none;
+}
+
+.wl-archive-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: 2.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.wl-archive-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wl-archive-back:hover {
+  color: var(--ink-950);
+}
+
+.wl-archive-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--ink-950);
+  margin-bottom: 0.75rem;
+}
+
+.wl-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.wl-gallery-more-row {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wl-gallery-more-link {
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: var(--ink-950);
+  color: var(--volt);
+  border: 2px solid var(--ink-950);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.wl-gallery-more-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--border-strong);
+}
+
+.wl-gallery-more-link:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .wl-archive-main {
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .wl-archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.15rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .wl-archive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-gallery-more-row {
+    justify-content: stretch;
+  }
+
+  .wl-gallery-more-link {
+    width: 100%;
+  }
+}

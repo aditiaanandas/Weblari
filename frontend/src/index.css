@@ -1,0 +1,160 @@
+/*
+ * WebLari Visual System Rationale (R-31):
+ * - Palette: Warm bib paper (#F6F5F0) maximizes form legibility, asphalt carbon (#0B0D0C) grounds the track showcase, and volt (#D6FF38) serves as the single high-visibility race accent.
+ * - Typography: Barlow Condensed echoes marathon race bibs on headings, Plus Jakarta Sans keeps Indonesian UI labels crisp, and JetBrains Mono formats bib serials and password readiness.
+ * - Layout & Accessibility: DOM order matches visual order (main form first, showcase aside second), all text pairs exceed 4.5:1 WCAG AA, and all control boundaries exceed 3:1 non-text contrast.
+ */
+
+:root {
+  /* Core Neutrals (2 core surfaces: warm paper & track carbon) */
+  --asphalt-950: #0b0d0c;
+  --asphalt-900: #141816;
+  --asphalt-border: #626e67; /* >= 3.7:1 on #0B0D0C */
+  --asphalt-muted: #b8c0bb; /* 10.49:1 on #0B0D0C */
+
+  --chalk-50: #f6f5f0;
+  --chalk-100: #eceae2;
+  --paper-white: #fcfbf8;
+  --border-strong: #757d78; /* 4.09:1 on #FCFBF8, 3.51:1 on #ECEAE2 */
+
+  --ink-950: #101311; /* 17.13:1 on #F6F5F0 */
+  --ink-700: #373e3a; /* 10.06:1 on #F6F5F0 */
+  --ink-600: #4a524d; /* 7.38:1 on #F6F5F0 */
+  --ink-placeholder: #59625c; /* 6.10:1 on #FCFBF8 */
+
+  /* Single Brand Accent */
+  --volt: #d6ff38; /* 16.92:1 on #0B0D0C; #101311 on #D6FF38 is 16.22:1 */
+
+  /* Functional Semantic Status Colors (used strictly for validation states) */
+  --status-error: #b8330e; /* 5.47:1 on #F6F5F0 */
+  --status-error-ink: #8f2205; /* 7.52:1 on #FCEAE4 */
+  --status-error-bg: #fceae4;
+  --status-warn: #945200; /* >= 5.2:1 on #F6F5F0 */
+  --status-ok: #146c43; /* 5.91:1 on #F6F5F0 */
+
+  /* Typography */
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink-950);
+  background-color: var(--chalk-50);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--chalk-50);
+  color: var(--ink-950);
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Pointer cursor base layer (R-39) */
+a[href],
+button,
+summary,
+select,
+label[for],
+label:has(> input[type="checkbox"], > input[type="radio"]),
+[role="button"],
+[role="link"],
+[role="tab"],
+[role="menuitem"],
+[role="option"],
+[role="switch"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+input[type="range"],
+input[type="color"] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* High-contrast keyboard focus indicator (R-32) */
+:focus-visible {
+  outline: 2.5px solid var(--ink-950);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation (R-32) */
+.wl-skip-link {
+  position: absolute;
+  top: -3.5rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--ink-950);
+  color: var(--volt);
+  font-weight: 700;
+  border: 2px solid var(--volt);
+}
+
+.wl-skip-link:focus {
+  top: 0.75rem;
+  outline: 2.5px solid var(--ink-950);
+}
+
+/* Respect user motion preference (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

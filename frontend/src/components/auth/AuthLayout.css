@@ -1,0 +1,685 @@
+.wl-auth-shell {
+  min-height: 100svh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(22rem, 48%) 1fr;
+  background-color: var(--chalk-50);
+}
+
+/* =========================================
+   COLUMN 1: WARM PAPER FORM PANEL
+   ========================================= */
+.wl-form-column {
+  background-color: var(--chalk-50);
+  color: var(--ink-950);
+  padding: 2rem 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.wl-form-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.wl-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.85rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-950);
+}
+
+.wl-wordmark:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+}
+
+.wl-mode-switch {
+  display: inline-flex;
+  background-color: var(--chalk-100);
+  border: 1.5px solid var(--border-strong);
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.wl-switch-tab {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.wl-switch-tab:hover {
+  color: var(--ink-950);
+  border-color: var(--border-strong);
+}
+
+.wl-switch-tab:active {
+  background-color: var(--paper-white);
+}
+
+.wl-switch-tab.is-active {
+  background-color: var(--ink-950);
+  color: var(--chalk-50);
+  border-color: var(--ink-950);
+}
+
+.wl-form-container {
+  width: 100%;
+  max-width: 27.5rem;
+  margin: 0 auto;
+}
+
+.wl-form-container:focus {
+  outline: none;
+}
+
+.wl-form-header {
+  margin-bottom: 1.75rem;
+}
+
+.wl-form-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 3.4vw, 2.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink-950);
+  margin-bottom: 0.65rem;
+}
+
+.wl-form-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-600);
+}
+
+/* =========================================
+   FORM CONTROLS & ACCESSIBLE STATES
+   ========================================= */
+.wl-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.wl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.wl-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.wl-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-950);
+}
+
+.wl-label-hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--status-ok);
+}
+
+.wl-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wl-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--paper-white);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0;
+  color: var(--ink-950);
+  font-size: 1rem;
+  font-weight: 500;
+  scroll-margin-bottom: 6rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.wl-input.has-toggle {
+  padding-right: 5.25rem;
+}
+
+.wl-input::placeholder {
+  color: var(--ink-placeholder);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.wl-input:hover {
+  border-color: var(--ink-950);
+}
+
+.wl-input:focus-visible {
+  outline: 2.5px solid var(--ink-950);
+  outline-offset: 2px;
+  border-color: var(--ink-950);
+  background-color: #ffffff;
+}
+
+.wl-input[aria-invalid="true"] {
+  border-color: var(--status-error);
+  border-width: 2px;
+}
+
+.wl-pw-toggle {
+  position: absolute;
+  right: 0.25rem;
+  min-height: 2.75rem;
+  min-width: 4.25rem;
+  padding: 0 0.65rem;
+  background-color: transparent;
+  border: 1.5px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-700);
+}
+
+.wl-pw-toggle:hover {
+  color: var(--ink-950);
+  background-color: var(--chalk-100);
+  border-color: var(--border-strong);
+}
+
+.wl-pw-toggle:active {
+  background-color: var(--ink-950);
+  color: var(--chalk-50);
+}
+
+.wl-field-error {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--status-error);
+  line-height: 1.4;
+}
+
+.wl-alert-error {
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--status-error);
+  border-left-width: 4px;
+  background-color: var(--status-error-bg);
+  color: var(--status-error-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Password Readiness Meter (non-text contrast >= 3.5:1 + text pairing) */
+.wl-pace-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.wl-pace-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.wl-pace-bar {
+  height: 0.45rem;
+  background-color: var(--paper-white);
+  border: 1.5px solid var(--border-strong);
+}
+
+.wl-pace-bar.is-filled.level-1 {
+  background-color: var(--status-error);
+  border-color: var(--status-error);
+}
+
+.wl-pace-bar.is-filled.level-2 {
+  background-color: var(--status-warn);
+  border-color: var(--status-warn);
+}
+
+.wl-pace-bar.is-filled.level-3,
+.wl-pace-bar.is-filled.level-4 {
+  background-color: var(--status-ok);
+  border-color: var(--status-ok);
+}
+
+.wl-pace-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-600);
+}
+
+.wl-form-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wl-checkbox-label {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  user-select: none;
+  color: var(--ink-950);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.wl-checkbox-label input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--ink-950);
+  flex-shrink: 0;
+}
+
+/* Primary Submit CTA (R-08: only the primary submit button carries the directional arrow cue) */
+.wl-submit-btn {
+  margin-top: 0.35rem;
+  width: 100%;
+  min-height: 3.375rem;
+  padding: 0.4rem 0.5rem 0.4rem 1.25rem;
+  background-color: var(--ink-950);
+  color: var(--chalk-50);
+  border: 2px solid var(--ink-950);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.wl-submit-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--border-strong);
+}
+
+.wl-submit-btn:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: none;
+  background-color: var(--asphalt-900);
+}
+
+.wl-submit-btn:disabled {
+  background-color: var(--ink-700);
+  border-color: var(--ink-700);
+}
+
+.wl-submit-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wl-submit-arrow {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  background-color: var(--volt);
+  color: var(--ink-950);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.wl-alt-prompt {
+  margin-top: 1.35rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--chalk-100);
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-700);
+}
+
+.wl-alt-link {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--ink-950);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.wl-alt-link:hover {
+  background-color: var(--volt);
+  padding-inline: 0.35rem;
+}
+
+.wl-alt-link:active {
+  background-color: var(--ink-950);
+  color: var(--volt);
+}
+
+.wl-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-600);
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1rem;
+}
+
+.wl-footer-link {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink-950);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wl-footer-link:hover {
+  background-color: var(--chalk-100);
+}
+
+/* =========================================
+   COLUMN 2: TRACK CARBON SHOWCASE PANEL
+   ========================================= */
+.wl-showcase {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--asphalt-950);
+  color: var(--chalk-50);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1.5px solid var(--asphalt-border);
+}
+
+.wl-showcase :focus-visible {
+  outline-color: var(--volt);
+}
+
+.wl-track-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(246, 245, 240, 0.11);
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.wl-lane-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.wl-showcase-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 33rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.wl-pitch-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.2vw, 3.65rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--chalk-50);
+  margin-bottom: 0.85rem;
+}
+
+.wl-pitch-headline span {
+  color: var(--volt);
+  font-style: italic;
+}
+
+.wl-pitch-copy {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--asphalt-muted);
+  max-width: 48ch;
+}
+
+/* =========================================
+   INTERACTIVE RUNNER BIB PREVIEW CARD
+   (R-12: sole elevated card to separate physical bib artifact from track surface)
+   ========================================= */
+.wl-bib-card {
+  position: relative;
+  background-color: var(--paper-white);
+  color: var(--ink-950);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.wl-bib-holes {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wl-bib-holes span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--volt);
+}
+
+.wl-bib-header {
+  background-color: var(--ink-950);
+  color: var(--chalk-50);
+  padding: 0.65rem 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.wl-bib-tag {
+  color: var(--volt);
+}
+
+.wl-bib-body {
+  padding: 1.15rem 1.4rem 1rem;
+  border-bottom: 1.5px dashed var(--border-strong);
+}
+
+.wl-bib-number-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.wl-bib-serial {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink-950);
+}
+
+.wl-bib-tier {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  background-color: var(--ink-950);
+  color: var(--volt);
+  letter-spacing: 0.06em;
+}
+
+.wl-bib-runner-name {
+  margin-top: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--ink-950);
+  overflow-wrap: anywhere;
+}
+
+.wl-bib-runner-email {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-700);
+  overflow-wrap: anywhere;
+}
+
+.wl-bib-footer {
+  padding: 0.8rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background-color: var(--chalk-100);
+}
+
+.wl-bib-meta-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-600);
+}
+
+.wl-bib-footer strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-950);
+}
+
+.wl-bib-barcode {
+  display: inline-flex;
+  align-items: stretch;
+  height: 1.6rem;
+  gap: 2px;
+}
+
+.wl-bib-barcode i {
+  display: block;
+  width: 2px;
+  background-color: var(--ink-950);
+}
+
+.wl-bib-barcode i:nth-child(2n) {
+  width: 4px;
+}
+
+.wl-bib-barcode i:nth-child(3n) {
+  width: 1px;
+}
+
+.wl-capability-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: var(--asphalt-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.wl-capability-list li::marker {
+  color: var(--volt);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (DOM ORDER PRESERVED)
+   ========================================= */
+@media (max-width: 980px) {
+  .wl-auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-form-column {
+    padding: 1.5rem 1.25rem 3.5rem;
+  }
+
+  .wl-showcase {
+    padding: 2.25rem 1.25rem 2.75rem;
+    border-left: none;
+    border-top: 1.5px solid var(--asphalt-border);
+  }
+}
