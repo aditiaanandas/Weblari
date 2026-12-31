@@ -6,6 +6,8 @@ function SiteHeader() {
   const { user, loading, logout } = useAuth();
   const { pathname } = useLocation();
   const isHome = pathname === '/';
+  const isEvent = pathname === '/event' || pathname.startsWith('/event/');
+  const isRoutine = pathname === '/rutinan';
   const isGallery = pathname === '/galeri';
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -35,6 +37,12 @@ function SiteHeader() {
         <nav className="wl-guest-nav" aria-label="Navigasi utama">
           <Link to="/" className={`wl-nav-anchor ${isHome ? 'is-current' : ''}`} aria-current={isHome ? 'page' : undefined}>
             Beranda
+          </Link>
+          <Link to="/event" className={`wl-nav-anchor ${isEvent ? 'is-current' : ''}`} aria-current={isEvent ? 'page' : undefined}>
+            Event
+          </Link>
+          <Link to="/rutinan" className={`wl-nav-anchor ${isRoutine ? 'is-current' : ''}`} aria-current={isRoutine ? 'page' : undefined}>
+            Rutinan
           </Link>
           <Link to="/galeri" className={`wl-nav-anchor ${isGallery ? 'is-current' : ''}`} aria-current={isGallery ? 'page' : undefined}>
             Galeri
@@ -92,9 +100,12 @@ function SiteHeader() {
           <Link to="/" onClick={() => setMobileMenuOpen(false)}>
             Beranda
           </Link>
-          <a href={sectionHref('#rutinan')} onClick={() => setMobileMenuOpen(false)}>
+          <Link to="/event" onClick={() => setMobileMenuOpen(false)}>
+            Event
+          </Link>
+          <Link to="/rutinan" onClick={() => setMobileMenuOpen(false)}>
             Rutinan
-          </a>
+          </Link>
           <a href={sectionHref('#agenda')} onClick={() => setMobileMenuOpen(false)}>
             Agenda
           </a>

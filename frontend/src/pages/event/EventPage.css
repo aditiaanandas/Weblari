@@ -1,0 +1,287 @@
+.wl-event-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chalk-50);
+  color: var(--ink-950);
+}
+
+.wl-event-main {
+  flex: 1;
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 4rem 2.5rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+.wl-event-main:focus {
+  outline: none;
+}
+
+.wl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wl-event-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.wl-event-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wl-event-back:hover {
+  color: var(--ink-950);
+}
+
+.wl-event-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--ink-950);
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   TABBED EVENT BOARD (EMPTY STATE READY FOR API)
+   ========================================= */
+.wl-event-tablist {
+  display: inline-flex;
+  border: 1.5px solid var(--ink-950);
+  background-color: var(--chalk-100);
+}
+
+.wl-event-tab {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.35rem;
+  background-color: transparent;
+  color: var(--ink-950);
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wl-event-tab:hover {
+  background-color: var(--paper-white);
+}
+
+.wl-event-tab.is-selected {
+  background-color: var(--ink-950);
+  color: var(--volt);
+}
+
+.wl-event-empty-panel {
+  margin-top: 1.25rem;
+  padding: 2.25rem;
+  background-color: var(--paper-white);
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.wl-event-empty-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink-950);
+}
+
+.wl-event-empty-list {
+  margin: 0.35rem 0 0;
+  padding: 1rem 0 0 1.2rem;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-600);
+}
+
+.wl-event-preview-row {
+  margin-top: 0.65rem;
+}
+
+.wl-event-preview-link {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--ink-950);
+  background-color: var(--chalk-100);
+  color: var(--ink-950);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.wl-event-preview-link:hover {
+  background-color: var(--ink-950);
+  color: var(--volt);
+}
+
+/* =========================================
+   THREE-PHASE STRUCTURE PREVIEW
+   ========================================= */
+.wl-event-phases-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.wl-event-phase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wl-event-phase-item {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink-950);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wl-event-phase-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 0.9;
+  color: var(--ink-950);
+}
+
+.wl-event-phase-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-950);
+}
+
+.wl-event-phase-detail {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-600);
+}
+
+/* =========================================
+   DARK CARBON CLOSING BAND
+   ========================================= */
+.wl-event-cta-band {
+  background-color: var(--asphalt-950);
+  color: var(--chalk-50);
+  border: 1.5px solid var(--asphalt-border);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.5rem;
+}
+
+.wl-event-cta-band :focus-visible {
+  outline-color: var(--volt);
+}
+
+.wl-event-cta-copy {
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.wl-event-cta-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--chalk-50);
+}
+
+.wl-event-cta-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--asphalt-muted);
+}
+
+.wl-event-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .wl-event-main {
+    padding: 3rem 1.25rem 4rem;
+    gap: 3.25rem;
+  }
+
+  .wl-event-phase-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .wl-event-cta-band {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .wl-event-tablist {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wl-event-empty-panel {
+    padding: 1.4rem;
+  }
+
+  .wl-event-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .wl-event-cta-actions .wl-home-btn {
+    width: 100%;
+  }
+}

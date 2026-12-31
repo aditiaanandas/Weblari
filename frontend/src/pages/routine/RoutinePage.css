@@ -1,0 +1,267 @@
+.wl-routine-page-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chalk-50);
+  color: var(--ink-950);
+}
+
+.wl-routine-page-main {
+  flex: 1;
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 4rem 2.5rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+.wl-routine-page-main:focus {
+  outline: none;
+}
+
+.wl-routine-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.wl-routine-page-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wl-routine-page-back:hover {
+  color: var(--ink-950);
+}
+
+.wl-routine-page-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--ink-950);
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   READ-ONLY ROUTINE SCHEDULE BOARD
+   ========================================= */
+.wl-routine-page-board {
+  background-color: var(--paper-white);
+  border: 1.5px solid var(--ink-950);
+}
+
+.wl-routine-page-board-head {
+  padding: 1.5rem 1.75rem;
+  background-color: var(--asphalt-950);
+  color: var(--chalk-50);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.wl-routine-page-board-head .wl-empty-kicker {
+  color: var(--asphalt-muted);
+  margin-bottom: 0.35rem;
+}
+
+.wl-routine-board-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--chalk-50);
+}
+
+.wl-routine-mode-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--volt);
+  color: var(--ink-950);
+}
+
+.wl-routine-page-dl {
+  margin: 0;
+}
+
+.wl-routine-page-row {
+  padding: 1.15rem 1.75rem;
+  border-bottom: 1px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: minmax(10rem, 26%) 1fr;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+}
+
+.wl-routine-page-row:last-child {
+  border-bottom: none;
+}
+
+.wl-routine-page-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-600);
+}
+
+.wl-routine-page-row dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-950);
+}
+
+/* =========================================
+   HOW TO JOIN (NO FORM FLOW)
+   ========================================= */
+.wl-routine-how-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.wl-routine-how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wl-routine-how-item {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink-950);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wl-routine-how-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 0.9;
+  color: var(--ink-950);
+}
+
+.wl-routine-how-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-950);
+}
+
+.wl-routine-how-detail {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-600);
+}
+
+/* =========================================
+   DARK CARBON CLOSING BAND
+   ========================================= */
+.wl-routine-cta-band {
+  background-color: var(--asphalt-950);
+  color: var(--chalk-50);
+  border: 1.5px solid var(--asphalt-border);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.5rem;
+}
+
+.wl-routine-cta-band :focus-visible {
+  outline-color: var(--volt);
+}
+
+.wl-routine-cta-copy {
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.wl-routine-cta-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--chalk-50);
+}
+
+.wl-routine-cta-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--asphalt-muted);
+}
+
+.wl-routine-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .wl-routine-page-main {
+    padding: 3rem 1.25rem 4rem;
+    gap: 3.25rem;
+  }
+
+  .wl-routine-how-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .wl-routine-cta-band {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .wl-routine-page-board-head {
+    padding: 1.25rem;
+  }
+
+  .wl-routine-page-row {
+    padding: 1rem 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .wl-routine-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .wl-routine-cta-actions .wl-home-btn {
+    width: 100%;
+  }
+}
