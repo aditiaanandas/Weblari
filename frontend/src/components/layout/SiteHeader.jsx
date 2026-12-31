@@ -13,8 +13,6 @@ function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileToggleRef = useRef(null);
 
-  const sectionHref = (hash) => (isHome ? hash : `/${hash}`);
-
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const onKeyDown = (e) => {
@@ -106,15 +104,9 @@ function SiteHeader() {
           <Link to="/rutinan" onClick={() => setMobileMenuOpen(false)}>
             Rutinan
           </Link>
-          <a href={sectionHref('#agenda')} onClick={() => setMobileMenuOpen(false)}>
-            Agenda
-          </a>
           <Link to="/galeri" onClick={() => setMobileMenuOpen(false)}>
             Galeri
           </Link>
-          <a href={sectionHref('#gabung')} onClick={() => setMobileMenuOpen(false)}>
-            Gabung
-          </a>
           <div className="wl-mobile-drawer-account">
             {user ? (
               <>
